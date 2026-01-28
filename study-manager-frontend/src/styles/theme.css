@@ -1,0 +1,162 @@
+/* -------------------------------
+   Theme & responsive utilities
+--------------------------------*/
+:root{
+  --brand:        #0ea5e9;  /* sky-500 */
+  --brand-600:    #0284c7;  /* sky-600 */
+  --brand-700:    #0369a1;  /* sky-700 */
+  --card:         #e0f2fe;  /* sky-100 */
+  --text:         #0f172a;  /* slate-900 */
+  --muted:        #64748b;  /* slate-500 */
+  --border:       #e2e8f0;  /* slate-200 */
+  --white:        #ffffff;
+}
+
+*{ box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body{
+  margin: 0;
+  background: var(--white);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+/* Container chuẩn cho nội dung trang */
+.container{
+  width: 100%;               /* Chiếm hết chiều ngang cho phép */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  /* Thêm dòng này để đảm bảo padding không làm vỡ khung trên mobile */
+  box-sizing: border-box;
+}
+
+/* -------------------------------
+   Header (Navbar) - xanh nước biển
+--------------------------------*/
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--brand), var(--brand-600));
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  justify-content: space-between; /* Đẩy logo và nút logout ra 2 biên */
+}
+.site-header__inner{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  max-width: 1160px;
+  margin: 0 auto;
+  flex-wrap: wrap; /* responsive: tự xuống dòng khi hẹp */
+}
+.brand{
+  font-weight: 800;
+  letter-spacing: .3px;
+  margin-right: 8px;
+}
+.nav{
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav a{
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  opacity: .95;
+}
+.nav a:hover{ background: rgba(255,255,255,.15); opacity: 1; }
+.nav a.active{ background: rgba(255,255,255,.22); }
+
+.header-spacer{
+  flex: 1 1 auto; /* đẩy logout sang phải */
+}
+
+.btn-logout{
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.35);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-logout:hover{ background: rgba(255,255,255,.28); }
+
+/* -------------------------------
+   Cards - ô xanh nhạt nổi bật
+--------------------------------*/
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--brand);
+  border-radius: 12px;
+  padding: 12px;
+}
+.card--white{ background: #fff; } /* tuỳ lúc muốn trắng */
+.card--soft{ background: #f0f9ff; } /* xanh rất nhạt */
+
+.section{
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: #fff;
+}
+
+/* KPI Grid & responsive */
+.kpi-grid{
+  display: grid;
+  /* Tự động tính toán số cột dựa trên chiều rộng màn hình */
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+/* Buttons nhỏ gọn đồng nhất */
+.btn{
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:hover{ border-color: var(--brand-600); }
+.btn.primary{
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand-600);
+}
+.btn.dark{
+  background: var(--brand-700);
+  color: #fff;
+  border-color: var(--brand-700);
+}
+
+/* Tag chip */
+.tag-chip{
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 8px; border-radius: 999px; font-size: 12px;
+  border: 1px solid var(--border); color: var(--text);
+  background: #fff;
+}
+
+/* Responsive helpers */
+.stack{
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
+
+/* Mobile tối ưu khoảng cách */
+@media (max-width: 640px){
+  .header-spacer {
+    display: none; /* Ẩn khoảng trống thừa trên mobile */
+  }
+  .nav {
+    width: 100%;       /* Menu chiếm hết dòng */
+    order: 3;          /* Đẩy menu xuống dưới cùng */
+    margin-top: 10px;
+    justify-content: center;
+  }
+}
